@@ -1,11 +1,9 @@
-const getInt = () => Number.parseInt;
-
-const listToArray = (list) => {
+function listToArray(list) {
     if (list === null) return null;
     if (list.rest === null) {
-        return [getInt()(list.value)];
+        return [Number.parseInt(list.value)];
     }
-    return [getInt()(list.value), ...listToArray(list.rest)];
+    return [Number.parseInt(list.value), ...listToArray(list.rest)];
 }
 
 module.exports = listToArray;
