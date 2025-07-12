@@ -1,8 +1,9 @@
-/**
+/*
+/!**
  * Short-Circuiting of Logical Operators
  *
  *
- * */
+ * *!/
 const isFalsy = (value) => {
     return !value;
 }
@@ -18,3 +19,34 @@ console.log(-0 ?? [])
 console.log(typeof null)
 console.log(typeof undefined)
 
+*/
+
+// undefined , null
+
+
+let a;
+
+console.log(a)
+
+function abc(number1, number2) {
+    console.log(number1, number2);
+}
+
+abc();
+
+
+let abcd = abc();
+
+console.log(abcd)
+// javascript object : key & value
+const obj = {
+    a: "aawdawdawd",
+    b: "b"
+}
+
+console.log(obj.a.toString()) // x undefined.something
+
+
+let b = null;
+console.log(null?.toString())
+console.log(undefined?.toString())
