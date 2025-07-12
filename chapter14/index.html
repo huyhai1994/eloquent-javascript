@@ -3,25 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <title>Chapter 14</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            margin: 50vh auto;
+            border: 1px solid black;
+            width: 200px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .play-icon {
+            width: 50px;
+        }
+
+    </style>
 </head>
 <body>
-<p>And if you go chasing
-    <span class="animal">rabbits</span>
-</p>
-<p>And you know you're going to fall</p>
-<p>Tell 'em a
-    <span class="character">hookah smoking
-        <span class="animal">caterpillar</span>
-    </span></p>
-<p>Has given you the call</p>
+<div class="container">
+    <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
+    <!--
+        <iframe width="560" src="https://www.youtube.com/embed/9ZIgQFKaK4Y"></iframe>
+    -->
+
+</div>
 <script>
-    function count(selector) {
-        return document.querySelectorAll(selector).length;
+    const container = document.querySelector('.container');
+    const playIcon = container.querySelector('.play-icon');
+
+    function handlePlayClick(e) {
+        e.stopPropagation();
+        console.log('clicked');
+        const iframeElement = document.createElement('iframe');
+        iframeElement.src = 'https://www.youtube.com/embed/9ZIgQFKaK4Y';
+        iframeElement.width = '100%';
+        iframeElement.height = '100%';
+        iframeElement.allowFullscreen;
+        if (playIcon) {
+            playIcon.replaceWith(iframeElement);
+        }
     }
-    console.log(count("p"))       // all <p> elements
-    console.log(count(".animal")) // Class animal
-    console.log(count("p .animal")) // Animal inside of <p>
-    console.log(count("p > .animal")) // Direct child of <p>
+
+    playIcon.addEventListener('click', handlePlayClick);
+    container.addEventListener('click', e => {
+        console.log('container clicked');
+    })
 </script>
 </body>
 </html>
