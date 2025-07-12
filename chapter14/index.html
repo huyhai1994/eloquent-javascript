@@ -11,49 +11,78 @@
         }
 
         .container {
-            margin: 50vh auto;
             border: 1px solid black;
-            width: 200px;
-            height: 100px;
             display: flex;
             justify-content: center;
-            align-items: center;
+            margin: 50vh auto;
+            gap: 20px
+        }
+
+        .youtube-video {
+            position: relative;
+            background-color: black;
         }
 
         .play-icon {
             width: 50px;
+            left: 38%;
+            top: 30%;
+            position: absolute;
         }
 
+        .some-box {
+            width: 200px;
+            height: 100px;
+        }
     </style>
 </head>
 <body>
 <div class="container">
-    <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
-    <!--
-        <iframe width="560" src="https://www.youtube.com/embed/9ZIgQFKaK4Y"></iframe>
-    -->
+    <div class="youtube-video some-box">
+        <img class='thumbnail some-box'
+             src="https://png.pngtree.com/thumb_back/fh260/background/20241015/pngtree-abstract-watercolor-background-with-pastel-colors-like-light-blue-and-pink-image_16394760.jpg"
+             alt="">
+        <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
+    </div>
+    <div class="youtube-video some-box">
+        <img class='thumbnail some-box'
+             src="https://png.pngtree.com/thumb_back/fh260/background/20241015/pngtree-abstract-watercolor-background-with-pastel-colors-like-light-blue-and-pink-image_16394760.jpg"
+             alt="">
+        <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
+    </div>
 
+    <div class="youtube-video some-box">
+        <img class='thumbnail some-box'
+             src="https://png.pngtree.com/thumb_back/fh260/background/20241015/pngtree-abstract-watercolor-background-with-pastel-colors-like-light-blue-and-pink-image_16394760.jpg"
+             alt="">
+        <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
+    </div>
+
+    <div class="youtube-video some-box">
+        <img class='thumbnail some-box'
+             src="https://png.pngtree.com/thumb_back/fh260/background/20241015/pngtree-abstract-watercolor-background-with-pastel-colors-like-light-blue-and-pink-image_16394760.jpg"
+             alt="">
+        <img class="play-icon" src="https://www.svgrepo.com/show/13672/play-button.svg" alt="play icon">
+    </div>
 </div>
 <script>
-    const container = document.querySelector('.container');
-    const playIcon = container.querySelector('.play-icon');
-
-    function handlePlayClick(e) {
-        e.stopPropagation();
-        console.log('clicked');
-        const iframeElement = document.createElement('iframe');
-        iframeElement.src = 'https://www.youtube.com/embed/9ZIgQFKaK4Y';
-        iframeElement.width = '100%';
-        iframeElement.height = '100%';
-        iframeElement.allowFullscreen;
-        if (playIcon) {
-            playIcon.replaceWith(iframeElement);
-        }
-    }
-
-    playIcon.addEventListener('click', handlePlayClick);
-    container.addEventListener('click', e => {
-        console.log('container clicked');
+    const youtubeVideos = document.querySelectorAll('.youtube-video');
+    console.log(youtubeVideos)
+    youtubeVideos.forEach(video => {
+        const playIcon = video.querySelector('.play-icon')
+        playIcon.addEventListener('click', e => {
+            e.stopPropagation();
+            const thumbnail = video.querySelector('.thumbnail');
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube.com/embed/9ZIgQFKaK4Y';
+            iframe.width = '100%';
+            iframe.height = '100%';
+            iframe.allowFullscreen = true;
+            if (thumbnail) {
+                thumbnail.replaceWith(iframe);
+                playIcon.style.display = 'none'
+            }
+        })
     })
 </script>
 </body>
