@@ -1,0 +1,19 @@
+{
+  "name": "eloquent-javascript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon /home/huyhai1994/Documents/projects/eloquent-javascript/chapter10-modules/esModules.js",
+    "test": "jest"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.0.3",
+    "nodemon": "^3.1.10",
+    "@jest/globals": "^30.0.3"
+  }
+}
